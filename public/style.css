@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0B0B0F;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* COLLAGE BACKGROUND */
+
+.collage-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.collage-bg img {
+    position: absolute;
+    width: 300px;
+    height: auto;
+    object-fit: cover;
+    filter: blur(20px);
+    opacity: 0.4;
+    transform: scale(1.2);
+    transition: 1s ease;
+    border-radius: 20px;
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+    from { transform: translateY(-20px) scale(1.2); }
+    to { transform: translateY(20px) scale(1.25); }
+}
+
+/* HERO */
+
+.hero {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 1s ease;
+    animation: slowZoom 20s infinite alternate ease-in-out;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #0B0B0F 10%, rgba(0,0,0,0.6));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    top: 40%;
+    transform: translateY(-50%);
+    padding-left: 5%;
+}
+
+.main-title {
+    font-size: 4rem;
+    font-weight: 800;
+}
+
+.subtitle {
+    margin-top: 1rem;
+    opacity: 0.8;
+}
+
+button {
+    margin-top: 2rem;
+    padding: 12px 30px;
+    background: white;
+    color: black;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    border-radius: 4px;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ALBUM GRID */
+
+.album-section {
+    padding: 80px 5%;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.album-card {
+    position: relative;
+    height: 380px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+}
+
+.album-card:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.album-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.album-title {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-size: 1.5rem;
+    z-index: 2;
+}
+
+/* OVERLAY */
+
+.album-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0B0B0F;
+    overflow-y: auto;
+    z-index: 1000;
+    transform: translateY(100%);
+    transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.album-overlay.active {
+    transform: translateY(0);
+}
+
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 30px;
+    font-size: 1rem;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+    z-index: 1001;
+}
+
+.back-btn:hover {
+    background: white;
+    color: black;
+}
+
+.album-hero {
+    height: 70vh;
+    background-size: cover;
+    background-position: center;
+}
+
+.album-images {
+    padding: 50px 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.album-images img {
+    width: 100%;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.album-images img:hover {
+    transform: scale(1.05);
+}
