@@ -6,8 +6,15 @@ const albumImages = document.getElementById("albumImages");
 const enterBtn = document.getElementById("enterBtn");
 const heroBg = document.getElementById("heroBg");
 const collageBg = document.getElementById("collageBg");
+const cursorGlow = document.getElementById("cursorGlow");
 
 let albumsData = [];
+
+/* Cursor Glow */
+document.addEventListener("mousemove", e => {
+    cursorGlow.style.left = e.clientX + "px";
+    cursorGlow.style.top = e.clientY + "px";
+});
 
 /* Scroll */
 enterBtn.addEventListener("click", () => {
@@ -31,7 +38,6 @@ fetch("/api/albums")
         startHeroSlideshow();
     });
 
-/* Create Album Card */
 function createAlbumCard(album) {
     const card = document.createElement("div");
     card.classList.add("album-card");
@@ -47,49 +53,23 @@ function createAlbumCard(album) {
 
     card.appendChild(title);
 
-    /* 3D Tilt */
-    card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const rotateX = ((y / rect.height) - 0.5) * 10;
-        const rotateY = ((x / rect.width) - 0.5) * -10;
-        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.08)`;
-    });
-
-    card.addEventListener("mouseleave", () => {
-        card.style.transform = "rotateX(0) rotateY(0) scale(1)";
-    });
-
-    /* INSANE COLLAGE */
-    card.addEventListener("mouseenter", () => {
-        generateCollage(album);
-    });
-
+    card.addEventListener("mouseenter", () => generateCollage(album));
     card.addEventListener("click", () => openAlbum(album));
 
     albumGrid.appendChild(card);
 }
 
-/* Collage Generator */
 function generateCollage(album) {
     collageBg.innerHTML = "";
-
-    const images = album.favourites.slice(0, 5);
-
-    images.forEach((imgName, index) => {
+    album.favourites.slice(0, 4).forEach(imgName => {
         const img = document.createElement("img");
         img.src = `/albums/${album.name}/favourites/${imgName}`;
-
         img.style.top = Math.random() * 80 + "%";
         img.style.left = Math.random() * 80 + "%";
-        img.style.transform += ` rotate(${Math.random() * 10 - 5}deg)`;
-
         collageBg.appendChild(img);
     });
 }
 
-/* Open Album */
 function openAlbum(album) {
     overlay.classList.add("active");
     albumImages.innerHTML = "";
@@ -106,7 +86,6 @@ function openAlbum(album) {
     });
 }
 
-/* Hero Slideshow */
 function startHeroSlideshow() {
     if (albumsData.length === 0) return;
 
@@ -114,12 +93,10 @@ function startHeroSlideshow() {
 
     function changeBackground() {
         const album = albumsData[index];
-
         if (album.favourites.length > 0) {
             heroBg.style.backgroundImage =
                 `url('/albums/${album.name}/favourites/${album.favourites[0]}')`;
         }
-
         index = (index + 1) % albumsData.length;
     }
 
